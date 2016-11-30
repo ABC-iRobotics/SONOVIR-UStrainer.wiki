@@ -7,7 +7,9 @@ Install 3DSlicer binaries from: http://download.slicer.org
 ### Prerequisites
 1. gcc (should be installed with linux)
 
+
     sudo apt install gcc - should be installed by default
+
 
 2. cmake (+ GUI)
 
