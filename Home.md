@@ -5,25 +5,38 @@ Install 3DSlicer binaries from: http://download.slicer.org
 ## Install Plus
 (these instructions are close to similar to the ones found on the Plus website at: https://app.assembla.com/spaces/plus/wiki/Linux_and_MacOS_Build_Instructions )
 ### Prerequisites
+
 1 gcc (should be installed with linux)
+
     sudo apt install gcc - should be installed by default
+
 2 cmake (+ GUI)
+
     sudo apt install cmake
     sudo apt install cmake-qt-gui
+
 3 subversion (+ GUI) 
+
     sudo apt install subversion
     sudo apt install svn-workbench
+
 4 git (+ GUI)
+
     sudo apt install git
     sudo apt install git-cola
+
 5 vtk dependencies (if not installed previously, gets downloaded during Plus build)
+
     apt-get install build-essential
     apt-get build-dep vtk
+
 6 qt -Nightly version needs Qt5 it can be downloaded from: https://www.qt.io/download-open-source/ ) 
+
     sudo apt install libqt4-dev      ## for previous releases, nightly is highly recommended!
     sudo apt install libqtwebkit-dev ## for previous releases, nightly is highly recommended!
 
 ## Build Instructions 
+
 1 Check out the PlusBuild folder from the Plus SVN repository in 
 \home\username\devel\PlusBuild. This directory will be referred to as <PlusBuild>.
     svn checkout https://subversion.assembla.com/svn/plus/branches/Plus-2.0/PlusBuild ## for stable release
