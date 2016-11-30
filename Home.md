@@ -66,8 +66,11 @@ Generate the PlusBuild project with CMake.
     make
           
 You might encounter the following errors:
+
 1. "GLintptr has not been declared" error  
 Solution: In the vtkxOpenGLRenderWindow.cxx uncomment "#define GLX_GLXEXT_LEGACY "
+
 2. "Dunno about this gcc" error from Modules/ThirdParty/VNL/src/vxl/vcl/vcl_compiler.h  
 Solution: see this Patch file.
+
 3. Regarding "vtkPlusConfig.cxx" error add #include "unistd.h" at the top.
