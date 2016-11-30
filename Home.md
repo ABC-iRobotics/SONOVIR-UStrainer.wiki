@@ -6,10 +6,7 @@ Install 3DSlicer binaries from: http://download.slicer.org
 (these instructions are close to similar to the ones found on the Plus website at: https://app.assembla.com/spaces/plus/wiki/Linux_and_MacOS_Build_Instructions )
 ### Prerequisites
 1. gcc (should be installed with linux)
-
-
-    sudo apt install gcc - should be installed by default
-
+    `sudo apt install gcc - should be installed by default`
 
 2. cmake (+ GUI)
 
