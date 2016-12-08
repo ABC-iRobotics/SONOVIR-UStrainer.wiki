@@ -84,3 +84,30 @@ Also make sure that the RFIDCoordinatesConfigFileName points to a valid coordina
 5. Enjoy
 If everything works fine you should see the simulated ultrasound and the virtual probe should move around when the real probe is moved.
 
+
+
+
+---------------
+
+Meeting minutes (2016.12.08)
+
+1. Az email csatolmányát a dev/Plusbuild-bin/PlusLib/src/PlusLibDataCollection/SonovirTracker mappába csomagoljuk ki
+( csak a CMakeList.txt ben lévő módosításokat kell bemásolni, a vtkPlusDeviceFactory fájlt másolni a PlusLibDataCollection-be. Ezt nem kell felülirni csak a változásokat kell beilleszteni
+
+Sonovir kulcsszóval
+vtkSonovirTracker.h
+
+Fájl csere volt egy az egyben
+vtkPlusGenericSerialDevice header és cpp is
+ )
+
+2. A VS-ben kell beilleszteni két fájl-t.
+PlusLib sln ben a DataCollection/Common projektbe
+
+3. Build sln.
+
+4. A leforditott a PlusBuild-bin/bin/Debug/PlusServerLauncher-t kell elinditani
+
+5. Kellenek FTDI és Arduino driverek is erről a wiki oldalról 
+
+
