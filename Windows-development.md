@@ -1,7 +1,16 @@
 # Installing 
 1. Install the 3DSlicer nightly build binaries from the [website](https://www.slicer.org/)
 2. Follow the [instructions on the Plus page](https://app.assembla.com/spaces/plus/wiki/Windows_Build_Instructions) to install dependencies and build Plus from source. Follow the instructions to the letter - common error messages and their resolution is also present on the linked page.
+
+Build options specifico to SONOVIR-UStrainer
+In Cmake (Build Process, Step 5 in the Windows Build Instructions PlusToolkit wiki) enable the following hardware devices for this project:
+PLUS_USE_PHIDGET_SPATIAL_TRACKER
+PLUS_USE_INTELREALSENSE
+
+Generate the project, go the build directory, load the project into Visual Studio (<BuildFolder>\PlusBuild.sln, and try compiling it. It should compile (and it should skip 7 projects). There can be a lot reasons for the compilation to fail - but they usually have something to do with wrong Qt version or folder setup in cmake. Be careful - if have a 64bit QT installed with a 32 bit VS, then cmake will generate the solution file without a problem, but compilation will fail (and also the error messages will be somewhat cryptic - it won't really say that you have the wrong version of QT installed).
+
 3. Clone the [SONOVIR-UStrainer](https://github.com/ABC-iRobotics/SONOVIR-UStrainer/) repository to your desktop.
+
 
 [additional build and run information comes here]
 
