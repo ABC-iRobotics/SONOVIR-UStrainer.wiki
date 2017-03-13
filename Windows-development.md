@@ -1,7 +1,8 @@
-# Indítás
+# Starting
 
-1. Checkout a githubról, ebben elvileg lesz egy scenes könyvtár, és azon belül egy SimPhidget könyvtár, itt kell elindítani az 126999_SPL Abdominal Atlas.mrml állományt.
-Amikor fut a slicer és be van dugva az eszköz az usb-n, akkor lehet indítani a plustoolkit launcheren a szervert. 
+1. Check the project out from the Sonovir Github repository (https://github.com/ABC-iRobotics/SONOVIR-UStrainer/). In the output there will be a scenes folder, in which there is a SimPhidget -  this is the main directory of the SONOVIR-UStrainer application. In there we can find all the necessary files - most of them required for 3DSlicer - the 3DSlicer scene file that has to be started from the file manager (or opening it from 3DSlicer) is 126999_SPL Abdominal Atlas.mrml.
+Double-click the file and Slicer will start, loading all the necessary components. Once Slicer is up and running and the usb dummy device is plugged in, then you can start the plustoolkit server on the launcher. In the plustoolkit launcher the appropriate configuration file has to be selected - which is the xml file in the same scene folder where the .mrml file that has been started resides. By default for the Sonovir dummy head developed at OE it is called PlusDeviceSet_SonovirUS_SONOVIRDevice_SimUs.xml.  
+
 
 # Installing 
 1. Install the 3DSlicer nightly build binaries from the [website](https://www.slicer.org/)
@@ -97,31 +98,3 @@ Also make sure that the RFIDCoordinatesConfigFileName points to a valid coordina
 
 5. Enjoy
 If everything works fine you should see the simulated ultrasound and the virtual probe should move around when the real probe is moved.
-
-
-
-
----------------
-
-Meeting minutes (2016.12.08)
-
-1. Az email csatolmányát a dev/Plusbuild-bin/PlusLib/src/PlusLibDataCollection/SonovirTracker mappába csomagoljuk ki
-( csak a CMakeList.txt ben lévő módosításokat kell bemásolni, a vtkPlusDeviceFactory fájlt másolni a PlusLibDataCollection-be. Ezt nem kell felülirni csak a változásokat kell beilleszteni
-
-Sonovir kulcsszóval
-vtkSonovirTracker.h
-
-Fájl csere volt egy az egyben
-vtkPlusGenericSerialDevice header és cpp is
- )
-
-2. A VS-ben kell beilleszteni két fájl-t.
-PlusLib sln ben a DataCollection/Common projektbe
-
-3. Build sln.
-
-4. A leforditott a PlusBuild-bin/bin/Debug/PlusServerLauncher-t kell elinditani
-
-5. Kellenek FTDI és Arduino driverek is erről a wiki oldalról 
-
-
