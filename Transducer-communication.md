@@ -1,63 +1,65 @@
 Data transmission between US probe and PC uses a serial interface - with USB/Serial conversion.
  
 #Serial port parameters
+COM1...n, Baud rate=115200, Data bits=8, no Parity,  Stop bits=1
+The COM port address is dinamically assigned for the US head, this has to be detected before use.
+
+#Protocol
+The datastream is transmitted as a string to the PC.
+
+## Layout of the string
+The data stream consists of continous blocks divided by a <space> character.
+
+## Blocks
+
+1st block: On or Off
+  On: the orientation sensor is calibrated
+  Off: the orientation sensor is not calibrated
+
+2nd block: space _
+
+3rd block: orientation sensor Yaw rotation angle in degrees, values between 0 and 179
+
+4th block: space _
+
+5th block: orientation sensor Pitch rotation angle in degrees, values between 0 and 179
+
+6th block: space _
+
+7th block: orientation sensor Roll rotation angle in degrees, values between 0 and 179
 
 
-A soros port paraméterei:
-COM1...n, Baud rate=115200, Data bits=8, none Parity,  Stop bits=1
-A COMport címe változhat ezt mindég detektálni kell.
- 
-Protokoll:
-Az adatfolyam stringként kerül továbbításra a pc. felé.
-A string szerkezete:
-Az adatok egymás után folyamatosan áramlanak blokkokban  spaceszekkel elválasztva egymástól.
- 
-Blokkok:
-1.-blokk= On vagy Off
-               On= a dőlésszögmérő kalibrált
-               Off= a dőlésszögmérő nem kalibrált
-2.-Blokk= space _
- 
-3.-Blokk= dőlésszögmérő elfordulási szögeit tartalmazza fokokban, érték 
-tartománya, 0-179.-ig
-4.-Blokk= space _
- 
-5.-Blokk= dőlésszögmérő oldalra dőlés szögeit tartalmazza.
-6.-Blokk= space _
- 
-7.-Blokk= dőlésszögmérő oldalra dőlés szögeit tartalmazza.
-8.-Blokk= space _
- 
-9.-Blokk= Az RFID gyári ID-ját tartalmazza, 8db Hexa szám formában, az az 16karakter hosszú.
-10.-Blokk= space _
- 
-PÉLDA String:
+8th block: space _
+
+9th block: the ID of the RFID under the position sensor in the format of 8 Hexadecimal numbers - that is 16 characters long
+
+10th block: space _
+
+## Example string 
 on_158.02_15.32_53.12_e00401001a2eb17a_
-utána kezdődik elölről a folyamat.
+
+After the line feed the sequence commences again. 
  
- 
-Négy parancsot képes értelmezni a pc. felől:
+# Available commands
 
- A  parancsok végén a 0001 az eszköz címe, a 0001 transcuder címe.
+The transducer accepts 4 commands from the PC - where the 0001 is the address of the device 
 
-1.-  Get ID 0001 
+ - Get ID 0001
+ - Get Status 0001 
+ - Get Data 0001
+ - Do Stop 0001
 
-2.-  Get Status 0001 
+## Get ID 0001
+The transducer replies to the PC for the (Get ID 0001) command. It could be used to find the appropriate COM port to which the device is plugged in by polling all the available ports.
 
-3.-  Get Data 0001
+## Get Status 0001
+The transducer sends it's current status to the PC as the reply to (Get Status 0001). There are three states the device can be in:
+1. (Calibrating)
+2. (STOP)
+3. (DataSending)
 
-4.-  Do Stop 0001
+## Get Data 0001
+The transducer starts sending data in reply to the (Get Data 0001) command.
 
-A (Get ID 0001) parancsra a transducer válasza a pc.-nek (US_Trainer). Ez a parancs alkalmas pl. a transcuder megtalálására az USB portok végig kérdezésével.
-
-A  (Get Status 0001) parancsra a transducer válasza a pc.-nek 3 különböző lehet, attól függően hogy a transducer éppen melyik működési állapotában van. Első válasz (Calibrating),  második (STOP),  és a harmadik (DataSending).
-
-(Get Data 0001) parancsra a transducer elkezdi küldeni az adatokat a pc.-nek.
-
-(Do Stop 0001) parancsra értelemszerűen az adatküldést felfüggeszti, és stop állapotba kerül.
-
-# Finding transducer
-
-# Receiving data
-
-# Possible signals
+## Do Stop 0001
+The transducer stops sending data and changes into the STOP state.
